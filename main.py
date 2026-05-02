@@ -325,106 +325,284 @@ def save_settings(settings: dict) -> None:
 
 
 STYLE = """
-QMainWindow, QWidget {
-    background: #070b12;
-    color: #edf3ff;
-    font-family: Segoe UI, Arial;
-    font-size: 14px;
+/* ═══════════════════════════════════════════════════════════════════
+   CODEX PRO — Professional Dark Theme
+   Inspired by OpenAI Codex / VS Code / Modern IDE aesthetics
+   ═══════════════════════════════════════════════════════════════════ */
+
+QMainWindow {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #050a15, stop:0.4 #0a1628, stop:1 #0d1117);
 }
-QFrame#Sidebar, QFrame#SidebarInner {
-    background: #0b1220;
-    border-right: 1px solid #1d2a3a;
+QWidget {
+    background: transparent;
+    color: #e6edf3;
+    font-family: 'Segoe UI', 'SF Pro Display', 'Inter', system-ui, Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────── */
+QFrame#Sidebar {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #0d1525, stop:1 #060d18);
+    border-right: 1px solid rgba(99,110,130,0.15);
+}
+QFrame#SidebarInner {
+    background: transparent;
 }
 QLabel#Brand {
-    font-size: 23px;
+    font-size: 20px;
     font-weight: 900;
     color: #ffffff;
-    padding: 16px 12px;
+    padding: 18px 14px 14px 14px;
+    letter-spacing: 0.5px;
+}
+QLabel#BrandSub {
+    font-size: 10px;
+    color: #6e7a8a;
+    padding: 0 14px 4px 14px;
+    letter-spacing: 2px;
+    font-weight: 700;
 }
 QLabel#Section {
-    color: #7f8ea3;
-    font-size: 11px;
+    color: #5a6a7e;
+    font-size: 10px;
     font-weight: 800;
-    padding: 12px 8px 5px 8px;
-    letter-spacing: 1px;
+    padding: 16px 10px 6px 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
 }
+
+/* ── Buttons ────────────────────────────────────────────────────── */
 QPushButton {
-    background: #6d5dfc;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #6366f1, stop:1 #8b5cf6);
     color: #ffffff;
     border: none;
-    border-radius: 14px;
-    padding: 10px 14px;
-    font-weight: 800;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.3px;
 }
-QPushButton:hover { background: #7c6dff; }
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #818cf8, stop:1 #a78bfa);
+}
+QPushButton:pressed {
+    background: #4f46e5;
+}
 QPushButton#Ghost {
-    background: #111827;
-    color: #dbeafe;
-    border: 1px solid #263449;
+    background: rgba(30,41,59,0.6);
+    color: #94a3b8;
+    border: 1px solid rgba(99,110,130,0.2);
+    font-weight: 600;
 }
-QPushButton#Ghost:hover { background: #1b2535; }
+QPushButton#Ghost:hover {
+    background: rgba(30,41,59,0.9);
+    color: #e2e8f0;
+    border-color: rgba(129,140,248,0.3);
+}
 QPushButton#Danger {
-    background: #dc2626;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #dc2626, stop:1 #ef4444);
     color: white;
+    border: none;
+}
+QPushButton#Danger:hover {
+    background: #ef4444;
 }
 QPushButton#Attach {
-    background: #0f172a;
-    color: #93c5fd;
-    border: 1px solid #263449;
-    border-radius: 14px;
-    padding: 10px 13px;
+    background: rgba(15,23,42,0.7);
+    color: #818cf8;
+    border: 1px solid rgba(99,102,241,0.25);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 16px;
+    font-weight: 800;
 }
+QPushButton#Attach:hover {
+    background: rgba(99,102,241,0.15);
+    border-color: rgba(129,140,248,0.5);
+}
+QPushButton#SidebarToggle {
+    background: rgba(30,41,59,0.5);
+    color: #64748b;
+    border: 1px solid rgba(99,110,130,0.15);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+QPushButton#SidebarToggle:hover {
+    background: rgba(99,102,241,0.15);
+    color: #a5b4fc;
+}
+
+/* ── Inputs ─────────────────────────────────────────────────────── */
 QTextEdit, QPlainTextEdit {
-    background: #07111d;
-    border: 1px solid #1f2f45;
-    border-radius: 22px;
-    padding: 16px;
-    color: #edf3ff;
-    selection-background-color: #4f46e5;
+    background: rgba(7,17,29,0.85);
+    border: 1px solid rgba(99,110,130,0.15);
+    border-radius: 14px;
+    padding: 14px;
+    color: #e6edf3;
+    selection-background-color: rgba(99,102,241,0.4);
+    font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+}
+QTextEdit#ChatView {
+    background: rgba(5,10,20,0.6);
+    border: 1px solid rgba(99,110,130,0.1);
+    border-radius: 16px;
+    padding: 8px;
+    font-family: 'Segoe UI', 'SF Pro Display', 'Inter', system-ui, Arial, sans-serif;
 }
 QLineEdit {
-    background: #0f172a;
-    border: 1px solid #263449;
-    border-radius: 22px;
-    padding: 14px 16px;
-    color: #f8fbff;
+    background: rgba(15,23,42,0.8);
+    border: 1px solid rgba(99,110,130,0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #f1f5f9;
+    font-size: 13px;
 }
 QLineEdit:focus {
-    border: 1px solid #7c6dff;
+    border: 1px solid rgba(129,140,248,0.6);
+    background: rgba(15,23,42,0.95);
 }
+
+/* ── Lists & Trees ──────────────────────────────────────────────── */
 QListWidget, QTreeWidget {
-    background: #0b1220;
+    background: transparent;
     border: none;
     outline: none;
-    color: #dbeafe;
+    color: #cbd5e1;
 }
 QListWidget::item, QTreeWidget::item {
-    padding: 9px;
-    border-radius: 10px;
-    margin: 3px 5px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin: 2px 4px;
+    color: #94a3b8;
+}
+QListWidget::item:hover, QTreeWidget::item:hover {
+    background: rgba(30,41,59,0.6);
+    color: #e2e8f0;
 }
 QListWidget::item:selected, QTreeWidget::item:selected {
-    background: #1e293b;
-    color: #ffffff;
+    background: rgba(99,102,241,0.15);
+    color: #a5b4fc;
+    border-left: 3px solid #818cf8;
 }
+
+/* ── Tabs ───────────────────────────────────────────────────────── */
 QTabWidget::pane {
-    border: 1px solid #1f2f45;
-    border-radius: 16px;
-    background: #07111d;
+    border: 1px solid rgba(99,110,130,0.12);
+    border-radius: 12px;
+    background: rgba(7,17,29,0.5);
+    top: -1px;
+}
+QTabBar {
+    background: transparent;
 }
 QTabBar::tab {
-    background: #0f172a;
-    color: #cbd5e1;
-    padding: 11px 18px;
-    border-top-left-radius: 14px;
-    border-top-right-radius: 14px;
+    background: rgba(15,23,42,0.5);
+    color: #64748b;
+    padding: 10px 18px;
+    margin-right: 2px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-weight: 600;
+    font-size: 12px;
+    border: 1px solid transparent;
+    border-bottom: none;
+}
+QTabBar::tab:hover {
+    background: rgba(30,41,59,0.7);
+    color: #94a3b8;
 }
 QTabBar::tab:selected {
-    background: #1e293b;
-    color: #c4b5fd;
+    background: rgba(99,102,241,0.1);
+    color: #a5b4fc;
+    border: 1px solid rgba(99,102,241,0.2);
+    border-bottom: 2px solid #818cf8;
 }
+
+/* ── Checkboxes ─────────────────────────────────────────────────── */
 QCheckBox {
-    color: #dbeafe;
+    color: #94a3b8;
+    spacing: 8px;
+    font-size: 12px;
+}
+QCheckBox:hover {
+    color: #e2e8f0;
+}
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(99,110,130,0.3);
+    background: rgba(15,23,42,0.6);
+}
+QCheckBox::indicator:checked {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #6366f1, stop:1 #8b5cf6);
+    border-color: #818cf8;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 4px 2px;
+}
+QScrollBar::handle:vertical {
+    background: rgba(99,110,130,0.25);
+    border-radius: 4px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover {
+    background: rgba(99,110,130,0.45);
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
+}
+QScrollBar:horizontal {
+    background: transparent;
+    height: 8px;
+    margin: 2px 4px;
+}
+QScrollBar::handle:horizontal {
+    background: rgba(99,110,130,0.25);
+    border-radius: 4px;
+    min-width: 30px;
+}
+QScrollBar::handle:horizontal:hover {
+    background: rgba(99,110,130,0.45);
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0;
+}
+
+/* ── Tooltips ───────────────────────────────────────────────────── */
+QToolTip {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid rgba(99,110,130,0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+/* ── MessageBox & Dialog ────────────────────────────────────────── */
+QMessageBox, QInputDialog {
+    background: #0d1525;
+}
+
+/* ── Splitter ───────────────────────────────────────────────────── */
+QSplitter::handle {
+    background: rgba(99,110,130,0.12);
+    width: 2px;
+}
+QSplitter::handle:hover {
+    background: rgba(129,140,248,0.4);
 }
 """
 
@@ -1190,15 +1368,19 @@ class PersistentTerminal(QWidget):
 
         layout = QVBoxLayout(self)
         row = QHBoxLayout()
-        start_btn = QPushButton("Start PowerShell")
+        start_btn = QPushButton("  Start Shell")
         stop_btn = QPushButton("Stop")
+        stop_btn.setObjectName("Ghost")
         clear_btn = QPushButton("Clear")
-        self.watch_errors = QCheckBox("Live Error Watcher")
+        clear_btn.setObjectName("Ghost")
+        self.watch_errors = QCheckBox("  Live Error Watcher")
         self.watch_errors.setChecked(True)
         start_btn.clicked.connect(self.start_shell)
         stop_btn.clicked.connect(self.stop_shell)
         clear_btn.clicked.connect(lambda: self.output.clear())
-        row.addWidget(QLabel("PowerShell Terminal"))
+        term_label = QLabel("Terminal")
+        term_label.setStyleSheet("font-size: 14px; font-weight: 800; color: #a5b4fc;")
+        row.addWidget(term_label)
         row.addStretch(1)
         row.addWidget(start_btn)
         row.addWidget(stop_btn)
@@ -1207,9 +1389,9 @@ class PersistentTerminal(QWidget):
 
         self.output = QPlainTextEdit()
         self.output.setReadOnly(True)
-        self.output.setFont(QFont("Consolas", 10))
+        self.output.setFont(QFont("JetBrains Mono, Cascadia Code, Fira Code, Consolas", 11))
         self.input = QLineEdit()
-        self.input.setPlaceholderText("PowerShell command...")
+        self.input.setPlaceholderText("Type a command...")
         self.input.returnPressed.connect(self.send_command)
 
         layout.addLayout(row)
@@ -1895,16 +2077,37 @@ class SolverWidget(QWidget):
         super().__init__()
         self.run_solver_callback = run_solver_callback
         layout = QVBoxLayout(self)
+        layout.setSpacing(16)
+        layout.setContentsMargins(24, 24, 24, 24)
+
         title = QLabel("Autonomous Solver")
-        title.setStyleSheet("font-size:20px; font-weight:800; color:#00a884")
-        desc = QLabel("يجرب، يقرأ النتائج، يقارن، يصلح، ويعيد الاختبار تلقائيًا.")
-        start = QPushButton("Start Deep Solve")
-        start.clicked.connect(self.start)
+        title.setStyleSheet(
+            "font-size: 22px; font-weight: 900; color: #a5b4fc; "
+            "letter-spacing: 0.5px;"
+        )
+        desc = QLabel("observe → hypothesize → execute → verify → compare → retry")
+        desc.setStyleSheet(
+            "color: #64748b; font-size: 12px; font-weight: 600; "
+            "letter-spacing: 0.5px; padding: 4px 0;"
+        )
+        desc2 = QLabel("يجرب، يقرأ النتائج، يقارن، يصلح، ويعيد الاختبار تلقائيًا.")
+        desc2.setStyleSheet("color: #94a3b8; font-size: 13px; padding: 2px 0;")
+
         self.prompt = QLineEdit()
         self.prompt.setPlaceholderText("مثال: شغل المشروع وحل أي مشكلة لحد ما يشتغل")
         self.prompt.setText("شغل المشروع، شوف الأخطاء، افتح الملفات المتعلقة، صلح، قارن، وجرب تاني لحد ما يشتغل")
+
+        start = QPushButton("  Start Deep Solve")
+        start.setStyleSheet(
+            "QPushButton { padding: 12px 28px; font-size: 14px; font-weight: 800; "
+            "border-radius: 12px; letter-spacing: 0.3px; }"
+        )
+        start.clicked.connect(self.start)
+
         layout.addWidget(title)
         layout.addWidget(desc)
+        layout.addWidget(desc2)
+        layout.addSpacing(8)
         layout.addWidget(self.prompt)
         layout.addWidget(start)
         layout.addStretch(1)
@@ -1917,56 +2120,149 @@ class SettingsWidget(QWidget):
         super().__init__()
         self.settings = settings
         self.save_callback = save_callback
-        layout = QVBoxLayout(self)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
+
+        container = QWidget()
+        layout = QVBoxLayout(container)
+        layout.setSpacing(12)
+        layout.setContentsMargins(24, 20, 24, 20)
+
+        page_title = QLabel("Settings")
+        page_title.setStyleSheet(
+            "font-size: 22px; font-weight: 900; color: #f1f5f9; letter-spacing: 0.3px;"
+        )
+        page_sub = QLabel("Configure models, agent behavior, and voice settings")
+        page_sub.setStyleSheet("color: #64748b; font-size: 12px; padding-bottom: 8px;")
+        layout.addWidget(page_title)
+        layout.addWidget(page_sub)
+
+        def section_label(text):
+            lbl = QLabel(text)
+            lbl.setStyleSheet(
+                "color: #818cf8; font-size: 11px; font-weight: 800; "
+                "letter-spacing: 1.5px; padding: 12px 0 4px 0; text-transform: uppercase;"
+            )
+            return lbl
+
+        def field_label(text):
+            lbl = QLabel(text)
+            lbl.setStyleSheet("color: #94a3b8; font-size: 12px; font-weight: 600; padding: 2px 0;")
+            return lbl
+
+        layout.addWidget(section_label("MODEL CONFIGURATION"))
+        layout.addWidget(field_label("Default / Code Execution Model"))
         self.model = QLineEdit(settings.get("model", ""))
-        self.base_url = QLineEdit(settings.get("base_url", ""))
-        self.max_command_seconds = QLineEdit(str(settings.get("max_command_seconds", 90)))
-        self.max_agent_steps = QLineEdit(str(settings.get("max_agent_steps", 28)))
-        self.max_file_read_chars = QLineEdit(str(settings.get("max_file_read_chars", 26000)))
-        self.autonomous = QCheckBox("Autonomous full access")
-        self.autonomous.setChecked(bool(settings.get("autonomous_mode", True)))
-        self.live_response = QCheckBox("Live response typing")
-        self.live_response.setChecked(bool(settings.get("live_response", True)))
-        self.voice_output = QCheckBox("Speak assistant replies")
-        self.voice_output.setChecked(bool(settings.get("voice_output_enabled", True)))
-        self.voice_live = QCheckBox("Keep live voice loop on")
-        self.voice_live.setChecked(bool(settings.get("voice_live_enabled", False)))
-        self.voice_language = QLineEdit(settings.get("voice_language", "ar-EG"))
-        self.voice_tts_rate = QLineEdit(str(settings.get("voice_tts_rate", 175)))
-        self.voice_tts_voice_hint = QLineEdit(settings.get("voice_tts_voice_hint", "arab"))
-        save = QPushButton("Save Settings")
-        save.clicked.connect(self.save)
-        layout.addWidget(QLabel("Model"))
+        self.model.setPlaceholderText("e.g. qwen3-coder:latest")
         layout.addWidget(self.model)
-        layout.addWidget(QLabel("Base URL"))
+
+        layout.addWidget(field_label("Chat Model"))
+        self.chat_model = QLineEdit(settings.get("chat_model", ""))
+        self.chat_model.setPlaceholderText("e.g. qwen3.5:27b")
+        layout.addWidget(self.chat_model)
+
+        layout.addWidget(field_label("Code Model"))
+        self.code_model = QLineEdit(settings.get("code_model", ""))
+        self.code_model.setPlaceholderText("e.g. qwen3-coder:latest")
+        layout.addWidget(self.code_model)
+
+        layout.addWidget(field_label("Vision / Image Model"))
+        self.vision_model = QLineEdit(settings.get("vision_model", ""))
+        self.vision_model.setPlaceholderText("e.g. qwen2.5vl:7b")
+        layout.addWidget(self.vision_model)
+
+        layout.addWidget(field_label("Embeddings Model"))
+        self.embedding_model = QLineEdit(settings.get("embedding_model", ""))
+        self.embedding_model.setPlaceholderText("e.g. nomic-embed-text:latest")
+        layout.addWidget(self.embedding_model)
+
+        layout.addWidget(field_label("Ollama Base URL"))
+        self.base_url = QLineEdit(settings.get("base_url", ""))
+        self.base_url.setPlaceholderText("http://127.0.0.1:11434")
         layout.addWidget(self.base_url)
-        layout.addWidget(QLabel("Max Command Seconds"))
+
+        layout.addWidget(section_label("AGENT BEHAVIOR"))
+        layout.addWidget(field_label("Max Command Timeout (seconds)"))
+        self.max_command_seconds = QLineEdit(str(settings.get("max_command_seconds", 90)))
         layout.addWidget(self.max_command_seconds)
-        layout.addWidget(QLabel("Max Agent Steps"))
+
+        layout.addWidget(field_label("Max Agent Steps"))
+        self.max_agent_steps = QLineEdit(str(settings.get("max_agent_steps", 28)))
         layout.addWidget(self.max_agent_steps)
-        layout.addWidget(QLabel("Max File Read Chars"))
+
+        layout.addWidget(field_label("Max File Read Characters"))
+        self.max_file_read_chars = QLineEdit(str(settings.get("max_file_read_chars", 26000)))
         layout.addWidget(self.max_file_read_chars)
+
+        layout.addWidget(field_label("Temperature"))
+        self.temperature = QLineEdit(str(settings.get("temperature", 0.1)))
+        layout.addWidget(self.temperature)
+
+        self.autonomous = QCheckBox("  Autonomous full access (no confirmation needed)")
+        self.autonomous.setChecked(bool(settings.get("autonomous_mode", True)))
+        self.live_response = QCheckBox("  Live response streaming")
+        self.live_response.setChecked(bool(settings.get("live_response", True)))
+        self.require_write_confirm = QCheckBox("  Require confirmation for file writes")
+        self.require_write_confirm.setChecked(bool(settings.get("require_confirmation_for_write", False)))
         layout.addWidget(self.autonomous)
         layout.addWidget(self.live_response)
+        layout.addWidget(self.require_write_confirm)
+
+        layout.addWidget(section_label("VOICE & SPEECH"))
+        self.voice_output = QCheckBox("  Speak assistant replies (TTS)")
+        self.voice_output.setChecked(bool(settings.get("voice_output_enabled", True)))
+        self.voice_live = QCheckBox("  Keep live voice loop active")
+        self.voice_live.setChecked(bool(settings.get("voice_live_enabled", False)))
         layout.addWidget(self.voice_output)
         layout.addWidget(self.voice_live)
-        layout.addWidget(QLabel("Voice Recognition Language"))
+
+        layout.addWidget(field_label("Voice Recognition Language"))
+        self.voice_language = QLineEdit(settings.get("voice_language", "ar-EG"))
         layout.addWidget(self.voice_language)
-        layout.addWidget(QLabel("Voice TTS Rate"))
+
+        layout.addWidget(field_label("Voice TTS Rate"))
+        self.voice_tts_rate = QLineEdit(str(settings.get("voice_tts_rate", 175)))
         layout.addWidget(self.voice_tts_rate)
-        layout.addWidget(QLabel("Voice TTS Voice Hint"))
+
+        layout.addWidget(field_label("Voice TTS Voice Hint"))
+        self.voice_tts_voice_hint = QLineEdit(settings.get("voice_tts_voice_hint", "arab"))
         layout.addWidget(self.voice_tts_voice_hint)
+
+        layout.addSpacing(12)
+        save = QPushButton("  Save Settings")
+        save.setStyleSheet(
+            "QPushButton { padding: 12px 32px; font-size: 14px; font-weight: 800; "
+            "border-radius: 12px; letter-spacing: 0.3px; }"
+        )
+        save.clicked.connect(self.save)
         layout.addWidget(save)
         layout.addStretch(1)
+
+        scroll.setWidget(container)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.addWidget(scroll)
 
     def save(self):
         self.settings["model"] = self.model.text().strip()
         self.settings["base_url"] = self.base_url.text().strip()
+        self.settings["chat_model"] = self.chat_model.text().strip()
+        self.settings["code_model"] = self.code_model.text().strip()
+        self.settings["vision_model"] = self.vision_model.text().strip()
+        self.settings["embedding_model"] = self.embedding_model.text().strip()
         self.settings["max_command_seconds"] = int(self.max_command_seconds.text().strip() or "90")
         self.settings["max_agent_steps"] = int(self.max_agent_steps.text().strip() or "28")
         self.settings["max_file_read_chars"] = int(self.max_file_read_chars.text().strip() or "26000")
+        try:
+            self.settings["temperature"] = float(self.temperature.text().strip() or "0.1")
+        except ValueError:
+            self.settings["temperature"] = 0.1
         self.settings["autonomous_mode"] = self.autonomous.isChecked()
         self.settings["live_response"] = self.live_response.isChecked()
+        self.settings["require_confirmation_for_write"] = self.require_write_confirm.isChecked()
         self.settings["voice_output_enabled"] = self.voice_output.isChecked()
         self.settings["voice_live_enabled"] = self.voice_live.isChecked()
         self.settings["voice_language"] = self.voice_language.text().strip() or "ar-EG"
@@ -1981,7 +2277,7 @@ class SettingsWidget(QWidget):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("AI Local Pro-like Pro")
+        self.setWindowTitle("Codex Pro — AI Coding Assistant")
         self.resize(1600, 950)
         self.setStyleSheet(STYLE)
 
@@ -2040,32 +2336,39 @@ class MainWindow(QMainWindow):
         self.sidebar_toggle.setObjectName("SidebarToggle")
         self.sidebar_toggle.clicked.connect(self.toggle_sidebar)
 
-        brand = QLabel("AI Local Pro")
+        brand_col = QVBoxLayout()
+        brand_col.setSpacing(0)
+        brand = QLabel("Codex Pro")
         brand.setObjectName("Brand")
-        top_row.addWidget(brand, 1)
+        brand_sub = QLabel("AI CODING ASSISTANT")
+        brand_sub.setObjectName("BrandSub")
+        brand_col.addWidget(brand)
+        brand_col.addWidget(brand_sub)
+        top_row.addLayout(brand_col, 1)
         top_row.addWidget(self.sidebar_toggle)
         side.addLayout(top_row)
 
         self.sidebar_content = QFrame()
         self.sidebar_content.setObjectName("SidebarInner")
         content_layout = QVBoxLayout(self.sidebar_content)
-        content_layout.setContentsMargins(0, 0, 0, 0)
+        content_layout.setContentsMargins(0, 4, 0, 0)
+        content_layout.setSpacing(4)
 
-        add_project_btn = QPushButton("+ Add Project")
+        add_project_btn = QPushButton("  + Add Project")
         add_project_btn.clicked.connect(self.add_project_dialog)
-        empty_workspace_btn = QPushButton("Empty Workspace")
+        empty_workspace_btn = QPushButton("  Empty Workspace")
         empty_workspace_btn.setObjectName("Ghost")
         empty_workspace_btn.clicked.connect(self.open_empty_workspace)
-        new_chat_btn = QPushButton("+ New Chat")
+        new_chat_btn = QPushButton("  + New Chat")
         new_chat_btn.setObjectName("Ghost")
         new_chat_btn.clicked.connect(self.new_chat)
-        remove_project_btn = QPushButton("Remove Project")
+        remove_project_btn = QPushButton("  Remove Project")
         remove_project_btn.setObjectName("Ghost")
         remove_project_btn.clicked.connect(self.remove_current_project)
-        delete_chat_btn = QPushButton("Delete Chat")
+        delete_chat_btn = QPushButton("  Delete Chat")
         delete_chat_btn.setObjectName("Ghost")
         delete_chat_btn.clicked.connect(self.delete_current_chat)
-        archive_btn = QPushButton("Clear Project Archive")
+        archive_btn = QPushButton("  Clear Archive")
         archive_btn.setObjectName("Ghost")
         archive_btn.clicked.connect(self.clear_project_archive)
         content_layout.addWidget(add_project_btn)
@@ -2092,21 +2395,27 @@ class MainWindow(QMainWindow):
         main_layout.setContentsMargins(18, 14, 18, 14)
 
         header = QHBoxLayout()
+        header.setSpacing(12)
         self.title_label = QLabel("No project selected")
-        self.title_label.setStyleSheet("font-size: 20px; font-weight: 800;")
+        self.title_label.setStyleSheet("font-size: 18px; font-weight: 800; color: #f1f5f9; letter-spacing: 0.3px;")
         self.model_label = QLabel(f"Model: {self.settings.get('model')}")
-        self.model_label.setStyleSheet("color: #8696a0;")
-        reload_btn = QPushButton("Reload Config")
+        self.model_label.setStyleSheet(
+            "color: #64748b; font-size: 11px; font-weight: 600; "
+            "background: rgba(30,41,59,0.5); padding: 5px 12px; border-radius: 8px; "
+            "border: 1px solid rgba(99,110,130,0.15);"
+        )
+        reload_btn = QPushButton("Reload")
         reload_btn.setObjectName("Ghost")
         reload_btn.clicked.connect(self.reload_config)
 
-        self.auto_mode = QCheckBox("Autonomous full access")
+        self.auto_mode = QCheckBox("Autonomous")
         self.auto_mode.setChecked(bool(self.settings.get("autonomous_mode", True)))
         self.auto_mode.stateChanged.connect(self.toggle_auto_mode)
+        self.auto_mode.setToolTip("Grant full autonomous access: execute, read, write without confirmation")
 
-        self.agent_mode_toggle = QCheckBox("Agent mode")
+        self.agent_mode_toggle = QCheckBox("Agent")
         self.agent_mode_toggle.setChecked(False)
-        self.agent_mode_toggle.setToolTip("When off, casual messages like هاي are answered as normal chat. Turn on to force every message into project agent mode.")
+        self.agent_mode_toggle.setToolTip("Force every message into project agent mode instead of casual chat")
 
         header.addWidget(self.title_label)
         header.addStretch(1)
@@ -2130,7 +2439,7 @@ class MainWindow(QMainWindow):
         self.search_widget = SearchWidget(self.get_project_path, self.open_file_in_editor)
         self.tabs.addTab(self.search_widget, "Search")
         self.terminal = PersistentTerminal(self.get_project_path)
-        self.tabs.addTab(self.terminal, "PowerShell")
+        self.tabs.addTab(self.terminal, "Terminal")
         self.git = GitWidget(self.get_project_path)
         self.tabs.addTab(self.git, "Git")
         self.dev_server_widget = DevServerWidget(self.get_project_path)
@@ -2158,16 +2467,26 @@ class MainWindow(QMainWindow):
     def build_chat_tab(self):
         page = QWidget()
         layout = QVBoxLayout(page)
+        layout.setSpacing(8)
         self.chat_view = QTextEdit()
         self.chat_view.setObjectName("ChatView")
         self.chat_view.setReadOnly(True)
         layout.addWidget(self.chat_view, 1)
 
-        self.status_label = QLabel("<span style='color:#8696a0'>Ready</span>")
-        self.status_label.setStyleSheet("padding: 4px 12px; font-size: 12px;")
-        layout.addWidget(self.status_label)
+        status_row = QHBoxLayout()
+        status_row.setContentsMargins(8, 0, 8, 0)
+        self.status_label = QLabel("<span style='color:#64748b'>Ready</span>")
+        self.status_label.setStyleSheet(
+            "padding: 4px 14px; font-size: 11px; font-weight: 600; "
+            "background: rgba(15,23,42,0.5); border-radius: 6px; "
+            "border: 1px solid rgba(99,110,130,0.1);"
+        )
+        status_row.addWidget(self.status_label)
+        status_row.addStretch(1)
+        layout.addLayout(status_row)
+
         self.attachment_label = QLabel("")
-        self.attachment_label.setStyleSheet("color:#8ba0b8; padding: 0 12px; font-size: 12px;")
+        self.attachment_label.setStyleSheet("color:#64748b; padding: 0 12px; font-size: 11px;")
         layout.addWidget(self.attachment_label)
 
         self.attachment_preview_scroll = QScrollArea()
@@ -2503,58 +2822,94 @@ class MainWindow(QMainWindow):
 
     def bubble(self, who, text, align="left", bg="#111827", fg="#edf3ff", meta=""):
         outer_align = "right" if align == "right" else "left"
-        margin = "margin-left: 280px;" if align == "right" else "margin-right: 280px;"
-        radius = "24px 24px 6px 24px" if align == "right" else "24px 24px 24px 6px"
-        accent = "#a78bfa" if align == "right" else "#38bdf8"
+        margin = "margin-left: 220px;" if align == "right" else "margin-right: 220px;"
+        radius = "16px 16px 4px 16px" if align == "right" else "16px 16px 16px 4px"
+        if align == "right":
+            accent = "#a78bfa"
+            border_color = "rgba(167,139,250,0.15)"
+            bg = "rgba(99,102,241,0.08)"
+            icon = "You"
+        else:
+            accent = "#38bdf8"
+            border_color = "rgba(56,189,248,0.12)"
+            icon = who
         plain_text = re.sub(r"<br\\s*/?>", "\n", text or "", flags=re.I)
         plain_text = re.sub(r"<[^>]+>", " ", plain_text)
         is_arabic = self.is_probably_arabic(unescape(plain_text))
         direction = "rtl" if is_arabic else "ltr"
         text_align = "right" if is_arabic else "left"
-        meta_html = f"<div style='color:#8ba0b8; font-size:11px; margin-top:8px; text-align:{text_align}'>{meta}</div>" if meta else ""
+        meta_html = (
+            f"<div style='color:#475569; font-size:10px; margin-top:8px; "
+            f"text-align:{text_align}; letter-spacing:0.3px'>{meta}</div>"
+        ) if meta else ""
         return (
-            f"<div style='text-align:{outer_align}; margin-top:10px; margin-bottom:10px; {margin}'>"
-            f"<div style='color:{accent}; font-weight:900; margin-bottom:6px; text-align:{outer_align}'>{who}</div>"
-            f"<div style='display:inline-block; max-width:100%; background:{bg}; color:{fg}; padding:15px 17px; "
-            f"border-radius:{radius}; border:1px solid #263449; box-shadow:0 16px 44px rgba(0,0,0,0.28); "
+            f"<div style='text-align:{outer_align}; margin-top:8px; margin-bottom:8px; {margin}'>"
+            f"<div style='color:{accent}; font-weight:800; font-size:11px; margin-bottom:4px; "
+            f"text-align:{outer_align}; letter-spacing:0.5px; text-transform:uppercase'>{icon}</div>"
+            f"<div style='display:inline-block; max-width:100%; background:{bg}; color:{fg}; padding:14px 18px; "
+            f"border-radius:{radius}; border:1px solid {border_color}; "
             f"direction:{direction}; text-align:{text_align};'>"
-            f"<div style='line-height:1.85; white-space:normal; word-break:break-word'>{text}</div>"
+            f"<div style='line-height:1.75; white-space:normal; word-break:break-word; font-size:13px'>{text}</div>"
             f"{meta_html}</div></div>"
         )
 
     def thinking_card(self, text="أفكر وأحلل المشروع"):
         return (
-            "<div style='margin-right:280px; background:#0f172a; color:#edf3ff; "
-            "padding:15px 17px; border-radius:24px 24px 24px 6px; margin-top:10px; "
-            "margin-bottom:10px; border:1px solid #263449; box-shadow:0 16px 44px rgba(0,0,0,0.28)'>"
-            "<div style='color:#38bdf8; font-weight:900; margin-bottom:5px'>Agent</div>"
-            "<div><span style='color:#22c55e'>●</span> " + escape(text) + "</div>"
-            "<div style='color:#8ba0b8; font-size:12px; margin-top:6px'>planning → reading → executing → verifying</div>"
-            "</div>"
+            "<div style='margin-right:220px; background:rgba(15,23,42,0.7); color:#e6edf3; "
+            "padding:16px 20px; border-radius:16px 16px 16px 4px; margin-top:8px; "
+            "margin-bottom:8px; border:1px solid rgba(56,189,248,0.12);'>"
+            "<div style='color:#38bdf8; font-weight:800; font-size:11px; margin-bottom:6px; "
+            "letter-spacing:0.5px; text-transform:uppercase'>AGENT</div>"
+            "<div style='font-size:13px'>"
+            "<span style='color:#22c55e; font-size:8px'>&#11044;</span> " + escape(text) + "</div>"
+            "<div style='margin-top:10px; display:flex; gap:4px'>"
+            "<span style='color:#64748b; font-size:10px; background:rgba(30,41,59,0.6); "
+            "padding:3px 8px; border-radius:4px; border:1px solid rgba(99,110,130,0.1)'>planning</span>"
+            "<span style='color:#64748b; font-size:10px; padding:3px 4px'>&#8594;</span>"
+            "<span style='color:#64748b; font-size:10px; background:rgba(30,41,59,0.6); "
+            "padding:3px 8px; border-radius:4px; border:1px solid rgba(99,110,130,0.1)'>reading</span>"
+            "<span style='color:#64748b; font-size:10px; padding:3px 4px'>&#8594;</span>"
+            "<span style='color:#64748b; font-size:10px; background:rgba(30,41,59,0.6); "
+            "padding:3px 8px; border-radius:4px; border:1px solid rgba(99,110,130,0.1)'>executing</span>"
+            "<span style='color:#64748b; font-size:10px; padding:3px 4px'>&#8594;</span>"
+            "<span style='color:#818cf8; font-size:10px; background:rgba(99,102,241,0.1); "
+            "padding:3px 8px; border-radius:4px; border:1px solid rgba(129,140,248,0.2)'>verifying</span>"
+            "</div></div>"
         )
 
     def chat_thinking_card(self, text="يفكر الآن..."):
         return (
-            "<div style='margin-right:280px; text-align:left; margin-top:10px; margin-bottom:10px'>"
-            "<div style='color:#38bdf8; font-weight:900; margin-bottom:6px'>AI</div>"
-            "<div style='display:inline-block; background:#0f172a; color:#eaf1ff; padding:12px 16px; "
-            "border-radius:24px 24px 24px 6px; border:1px solid #263449;'>"
-            f"<span style='color:#22c55e'>●</span> {escape(text)}"
+            "<div style='margin-right:220px; text-align:left; margin-top:8px; margin-bottom:8px'>"
+            "<div style='color:#38bdf8; font-weight:800; font-size:11px; margin-bottom:4px; "
+            "letter-spacing:0.5px; text-transform:uppercase'>AI</div>"
+            "<div style='display:inline-block; background:rgba(15,23,42,0.7); color:#e6edf3; "
+            "padding:12px 18px; border-radius:16px 16px 16px 4px; "
+            "border:1px solid rgba(56,189,248,0.12);'>"
+            f"<span style='color:#22c55e; font-size:8px'>&#11044;</span> "
+            f"<span style='font-size:13px'>{escape(text)}</span>"
             "</div></div>"
         )
 
     def set_status(self, text, busy=False):
         if hasattr(self, "status_label"):
-            dot = "● " if busy else ""
-            color = "#22c55e" if busy else "#8ba0b8"
-            self.status_label.setText(f"<span style='color:{color}'>{dot}{escape(text)}</span>")
+            if busy:
+                self.status_label.setText(
+                    f"<span style='color:#818cf8; font-weight:700'>"
+                    f"<span style='color:#22c55e; font-size:8px'>&#11044;</span> {escape(text)}</span>"
+                )
+            else:
+                color = "#ef4444" if "error" in text.lower() else "#64748b"
+                self.status_label.setText(f"<span style='color:{color}'>{escape(text)}</span>")
 
     def append_html(self, html):
         self.chat_view.append(html)
         self.chat_view.append("<br>")
 
     def append_system(self, text):
-        self.append_html(f"<div style='text-align:center; color:#8696a0; padding:8px 0'>{escape(text)}</div>")
+        self.append_html(
+            f"<div style='text-align:center; color:#475569; padding:6px 0; font-size:11px; "
+            f"font-weight:600; letter-spacing:0.3px'>{escape(text)}</div>"
+        )
 
     def refresh_live_voice_button(self):
         if hasattr(self, "live_voice_btn"):
@@ -2869,16 +3224,21 @@ class MainWindow(QMainWindow):
 
     def compact_agent_html(self, text: str) -> str:
         raw = text or ""
-        # Do not dump the whole project/file tree into chat. Show concise cards instead.
         lowered = raw.lower()
         if len(raw) > 6000 or "project_root:" in lowered or "files:" in lowered or "project_index:" in lowered:
             preview = escape(raw[:1200])
             return (
-                "<div style='background:#0f172a; border:1px solid #334155; border-radius:16px; padding:12px'>"
-                "<b style='color:#a5b4fc'>تم تحليل بيانات كبيرة</b><br>"
-                "مش هعرض المشروع كله داخل الشات عشان الشكل والسرعة. استخدم تبويب "
-                "<b>Files / Editor</b> أو <b>Search</b> لمراجعة الملفات."
-                f"<details style='margin-top:8px'><summary>عرض ملخص/جزء صغير</summary><pre>{preview}</pre></details>"
+                "<div style='background:rgba(15,23,42,0.6); border:1px solid rgba(99,110,130,0.15); "
+                "border-radius:12px; padding:14px 16px'>"
+                "<div style='color:#a5b4fc; font-weight:700; font-size:12px; margin-bottom:6px'>"
+                "Analysis Complete</div>"
+                "<div style='color:#94a3b8; font-size:12px; line-height:1.6'>"
+                "Large data analyzed. Use <b style='color:#818cf8'>Files / Editor</b> or "
+                "<b style='color:#818cf8'>Search</b> tabs to browse.</div>"
+                f"<details style='margin-top:10px; color:#64748b; font-size:11px'>"
+                f"<summary style='cursor:pointer; color:#818cf8'>Show preview</summary>"
+                f"<pre style='margin-top:6px; padding:10px; background:rgba(0,0,0,0.3); "
+                f"border-radius:8px; font-size:11px; color:#94a3b8; overflow-x:auto'>{preview}</pre></details>"
                 "</div>"
             )
         if raw.strip().startswith("<"):
@@ -2887,11 +3247,13 @@ class MainWindow(QMainWindow):
 
     def action_summary(self, title: str, body: str = ""):
         html = (
-            "<div style='background:#0f172a; border:1px solid #334155; border-radius:16px; padding:12px'>"
-            f"<b style='color:#22d3ee'>{escape(title)}</b>"
+            "<div style='background:rgba(15,23,42,0.6); border:1px solid rgba(99,110,130,0.12); "
+            "border-radius:12px; padding:14px 16px'>"
+            f"<div style='color:#22d3ee; font-weight:700; font-size:12px; letter-spacing:0.3px'>"
+            f"{escape(title)}</div>"
         )
         if body:
-            html += f"<div style='color:#cbd5e1; margin-top:6px'>{escape(body)}</div>"
+            html += f"<div style='color:#94a3b8; margin-top:6px; font-size:12px; line-height:1.6'>{escape(body)}</div>"
         html += "</div>"
         self.append_agent(html, save=False)
 
@@ -2916,7 +3278,7 @@ class MainWindow(QMainWindow):
         if text in thanks_prompts:
             return "العفو، تحت أمرك."
         if text in identity_prompts:
-            return "أنا AI Local Pro، مساعد جوه التطبيق للشات، الأوامر، وتشغيل المشاريع."
+            return "أنا Codex Pro، مساعد برمجة ذكي جوه التطبيق للشات، الأوامر، وتشغيل المشاريع بأي لغة برمجة."
         return None
 
     def save_message(self, role, content):
@@ -3203,7 +3565,7 @@ class MainWindow(QMainWindow):
         card = QFrame()
         card.setFixedSize(300, 300)
         card.setStyleSheet(
-            "QFrame { background:#0f172a; border:1px solid #263449; border-radius:18px; }"
+            "QFrame { background:rgba(15,23,42,0.7); border:1px solid rgba(99,110,130,0.15); border-radius:14px; }"
             "QLabel { border:none; }"
         )
 
@@ -3213,7 +3575,7 @@ class MainWindow(QMainWindow):
 
         top = QHBoxLayout()
         kind = QLabel("Image" if item.get("images") else (item.get("type", "file") or "file").upper())
-        kind.setStyleSheet("color:#7dd3fc; font-size:11px; font-weight:800;")
+        kind.setStyleSheet("color:#818cf8; font-size:11px; font-weight:800; letter-spacing:0.5px;")
         remove_btn = QPushButton("×")
         remove_btn.setObjectName("Ghost")
         remove_btn.setFixedSize(30, 30)
@@ -3227,7 +3589,10 @@ class MainWindow(QMainWindow):
         preview.setFixedSize(280, 180)
         preview.setAlignment(Qt.AlignCenter)
         preview.setWordWrap(True)
-        preview.setStyleSheet("background:#07111d; border:1px solid #1f2f45; border-radius:14px; color:#dbeafe;")
+        preview.setStyleSheet(
+            "background:rgba(7,17,29,0.8); border:1px solid rgba(99,110,130,0.15); "
+            "border-radius:10px; color:#94a3b8;"
+        )
         path = item.get("path", "")
         if item.get("images") and path:
             pixmap = QPixmap(path)
@@ -3241,12 +3606,12 @@ class MainWindow(QMainWindow):
 
         name = QLabel(item.get("name", "file"))
         name.setWordWrap(True)
-        name.setStyleSheet("color:#edf3ff; font-weight:700;")
+        name.setStyleSheet("color:#e2e8f0; font-weight:700; font-size:12px;")
         layout.addWidget(name)
 
         details = QLabel(self.attachment_detail_text(item))
         details.setWordWrap(True)
-        details.setStyleSheet("color:#8ba0b8; font-size:12px;")
+        details.setStyleSheet("color:#64748b; font-size:11px;")
         layout.addWidget(details)
         layout.addStretch(1)
         return card

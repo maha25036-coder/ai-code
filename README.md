@@ -1,4 +1,4 @@
-# AI Local Desktop Max
+# Codex Pro — AI Coding Assistant
 
 نسخة أكبر من المشروع المحلي:
 - واجهة احترافية Dark
@@ -216,3 +216,37 @@ ollama run qwen2.5-coder:7b
 - Embeddings model: `nomic-embed-text:latest`
 
 افتح تبويب Settings لتعديلهم من الواجهة بدون فتح `config.json`.
+
+
+## إصدار Codex Pro V2 — Professional UI Overhaul
+
+تم تحديث التصميم بالكامل ليكون أقرب لتصميم OpenAI Codex الاحترافي:
+
+### التصميم الجديد:
+- **Gradient Background**: خلفية متدرجة احترافية بدل اللون الثابت.
+- **Glassmorphism Effects**: تأثيرات شفافة حديثة على الكروت والأزرار.
+- **Modern Sidebar**: سايدبار محسّن مع تصنيف Codex Pro وأيقونات واضحة.
+- **Professional Chat Bubbles**: كروت شات محسّنة بتصميم أنيق مع تأثيرات حدود خفيفة.
+- **Step Indicators**: عرض خطوات Agent بتصميم badges: planning → reading → executing → verifying.
+- **Modern Tabs**: تصميم تبويبات عصري مع تأثير hover وبوردر سفلي للتبويب المحدد.
+- **Professional Status Bar**: شريط حالة احترافي بألوان وأيقونات واضحة.
+- **Refined Scrollbars**: سكرول بار حديث رفيع بتأثير hover.
+- **Modern Checkboxes**: تشيك بوكس بتصميم gradient لما يكون محدد.
+- **Tooltips Redesign**: تولتيب بتصميم حديث مع حدود ناعمة.
+
+### إعدادات محسّنة:
+- قسم **Model Configuration** منظم: Default Model، Chat Model، Code Model، Vision Model، Embeddings Model.
+- قسم **Agent Behavior**: Temperature، Max Steps، Timeouts، Autonomous toggle.
+- قسم **Voice & Speech**: TTS، Live Voice، Language settings.
+- كل قسم بعنوان واضح بلون مميز.
+- أزرار حفظ أكبر وأوضح.
+
+### اقتراحات للتطوير المستقبلي:
+1. **Multi-language Code Runner**: دعم تنفيذ أكواد بأي لغة (Python, JS, PHP, Rust, Go, etc.) مع بيئة sandbox.
+2. **Real-time Code Collaboration**: مشاركة المشروع مع أشخاص تانيين وتعديل في نفس الوقت.
+3. **AI Model Marketplace**: اختيار من بين موديلات مختلفة حسب المهمة.
+4. **Built-in Git GUI**: واجهة Git كاملة بدل أوامر فقط (branches graph، merge conflicts UI).
+5. **Plugin System**: نظام إضافات لتوسيع إمكانيات البرنامج.
+6. **Cloud Deployment**: نشر المشاريع مباشرة من البرنامج على خدمات سحابية.
+7. **AI Code Review**: مراجعة أوتوماتيكية للكود مع اقتراحات تحسين.
+8. **Project Templates**: قوالب مشاريع جاهزة (React, Django, Laravel, etc.).
